@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CRAVEL Consulting - 여행 정보와 경험을 정리하고 나누는 크리스의 포트폴리오">
+  <title>CRAVEL Consulting | 크리스의 여행 포트폴리오</title>
+  <style>
+    :root {
+      --navy: #1C2C3B;
+      --sky: #DCE6EF;
+      --sky-deep: #B9CAD9;
+      --ink: #263746;
+      --muted: #71808C;
+      --paper: #FAFBFC;
+      --white: #FFFFFF;
+      --line: #E5EAF0;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font-family: var(--sans); line-height: 1.7; letter-spacing: -0.025em;
+      word-break: keep-all;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20; background: rgba(250,251,252,.92);
+      backdrop-filter: blur(14px); border-bottom: 1px solid rgba(28,44,59,.08);
+    }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { color: var(--navy); font-size: 17px; font-weight: 800; letter-spacing: .04em; }
+    .brand span { display: block; color: var(--muted); font-size: 9px; letter-spacing: .23em; font-weight: 600; margin-top: -4px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { color: #53616D; font-size: 12px; font-weight: 700; letter-spacing: .08em; transition: color .2s; }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-contact { padding: 10px 16px; border: 1px solid var(--navy); border-radius: 3px; color: var(--navy) !important; }
+    .menu-toggle { display: none; border: 0; background: none; color: var(--navy); font-size: 24px; cursor: pointer; }
+
+    .hero {
+      min-height: 650px; display: flex; align-items: center; position: relative; overflow: hidden;
+      background: linear-gradient(115deg, #F8FAFC 0%, #F8FAFC 58%, #EAF0F5 58%, #EAF0F5 100%);
+    }
+    .hero::after {
+      content: "CRAVEL"; position: absolute; right: -22px; bottom: -78px; color: rgba(28,44,59,.035);
+      font-family: var(--serif); font-size: clamp(130px, 24vw, 330px); line-height: 1; pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; padding: 92px 0 104px clamp(20px, 7vw, 110px); width: 100%; }
+    .eyebrow { color: #74889A; font-size: 11px; font-weight: 800; letter-spacing: .25em; text-transform: uppercase; }
+    .hero h1 { color: var(--navy); font-size: clamp(38px, 6vw, 70px); line-height: 1.18; letter-spacing: -.065em; font-weight: 750; margin: 22px 0 18px; }
+    .hero h1 em { font-family: var(--serif); font-weight: 400; letter-spacing: -.04em; }
+    .hero-copy { color: #61717E; font-size: 16px; margin: 0; }
+    .hero-bottom { display: flex; align-items: center; flex-wrap: wrap; gap: 22px; margin-top: 42px; }
+    .profile-placeholder {
+      width: 124px; height: 124px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 6px 20px rgba(28,44,59,.14); background: #E5EDF3;
+      display: grid; place-items: center; color: #7A8D9E; font-size: 12px; text-align: center; line-height: 1.35;
+      overflow: hidden; flex: 0 0 auto;
+    }
+    .profile-placeholder img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-person { color: var(--navy); font-size: 15px; font-weight: 700; }
+    .hero-person small { display: block; color: var(--muted); font-size: 12px; font-weight: 500; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 18px;
+      min-height: 48px; padding: 0 21px; background: var(--navy); color: white;
+      border: 1px solid var(--navy); border-radius: 3px; font-size: 13px; font-weight: 700; white-space: nowrap;
+      transition: transform .2s, background .2s, color .2s;
+    }
+    .button:hover { transform: translateY(-2px); background: #31485C; }
+    .button-light { background: transparent; color: var(--navy); }
+    .button-light:hover { color: white; }
+    .arrow { font-size: 17px; line-height: 1; }
+
+    section { padding: 112px 0; }
+    .section-head { margin-bottom: 48px; }
+    .section-kicker { color: #8A9BA9; font-size: 10px; font-weight: 800; letter-spacing: .23em; }
+    .section-title { margin: 9px 0 0; color: var(--navy); font-size: clamp(30px, 4vw, 42px); line-height: 1.25; letter-spacing: -.055em; }
+    .section-desc { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+    .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 80px; align-items: start; }
+    .about-label { color: #8B9AA6; font-size: 11px; letter-spacing: .16em; font-weight: 800; }
+    .about-statement { margin: 15px 0 0; font-size: clamp(25px, 3vw, 34px); line-height: 1.45; color: var(--navy); letter-spacing: -.05em; font-weight: 650; }
+    .about-text { margin: 0; color: #687783; font-size: 14px; line-height: 2.05; }
+    .about-text strong { color: var(--navy); font-weight: 700; }
+    .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+    .skill-card { min-height: 158px; padding: 25px 25px 22px; background: white; border: 1px solid var(--line); }
+    .skill-no { color: #9BAAB6; font-family: var(--serif); font-size: 14px; }
+    .skill-card h3 { margin: 14px 0 5px; color: var(--navy); font-size: 17px; }
+    .skill-card p { margin: 0; color: var(--muted); font-size: 12px; }
+
+    #work { background: #F0F4F7; }
+    .work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .work-card { background: white; border: 1px solid #E2E8ED; }
+    .work-image { height: 260px; position: relative; overflow: hidden; background: #DCE6EF; }
+    .work-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .image-placeholder {
+      width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+      flex-direction: column; color: #718596; background: linear-gradient(135deg, #DCE6EF, #EDF2F6);
+      font-size: 12px; gap: 7px;
+    }
+    .image-placeholder b { font-family: var(--serif); font-size: 29px; font-weight: 400; color: #8295A5; }
+    .work-content { padding: 27px 30px 30px; }
+    .work-meta { display: flex; justify-content: space-between; gap: 12px; color: #8493A0; font-size: 10px; letter-spacing: .12em; font-weight: 800; }
+    .work-content h3 { margin: 12px 0 8px; color: var(--navy); font-size: 23px; letter-spacing: -.045em; }
+    .work-content p { margin: 0; color: #71808C; font-size: 13px; line-height: 1.85; }
+    .work-note { margin-top: 20px; padding-top: 17px; border-top: 1px solid var(--line); color: #536779; font-size: 12px; }
+    .work-note strong { color: var(--navy); }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .gallery-item { position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: #E8EEF3; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+    .gallery-item:hover img { transform: scale(1.04); }
+    .gallery-item figcaption {
+      position: absolute; left: 12px; bottom: 12px; padding: 5px 11px; border-radius: 2px;
+      background: rgba(28,44,59,.78); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .04em;
+    }
+    .gallery-item.empty { display: grid; place-items: center; background: linear-gradient(135deg, #DCE6EF, #EDF2F6); }
+    .gallery-item.empty::before { content: attr(data-file); color: #8092A2; font-size: 12px; letter-spacing: .08em; }
+    .hobby-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 55px; }
+    .hobby { display: flex; align-items: center; gap: 10px; padding: 12px 17px; border: 1px solid var(--line); background: white; color: #5F6F7B; font-size: 12px; }
+    .hobby-mark { width: 7px; height: 7px; background: #9CB0C1; border-radius: 50%; }
+
+    #contact { background: var(--navy); color: white; padding: 88px 0; }
+    .contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    #contact .section-kicker { color: #A9BBC9; }
+    #contact .section-title { color: white; font-size: clamp(30px, 4vw, 40px); }
+    #contact .section-desc { color: #C0CBD4; }
+    .contact-mail { display: inline-block; margin-top: 19px; color: #DCE6EF; font-size: 15px; border-bottom: 1px solid #7F94A5; padding-bottom: 4px; }
+    .contact-button { color: var(--navy); background: white; border-color: white; white-space: nowrap; }
+    .contact-button:hover { color: white; border-color: white; }
+    footer { padding: 22px 0; background: #172633; color: #91A0AC; font-size: 10px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .nav { height: 66px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none; position: absolute; left: 0; right: 0; top: 66px; padding: 18px 24px 22px;
+        background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 11px 0; }
+      .nav-contact { text-align: center; margin-top: 8px; }
+      .hero { min-height: 590px; background: linear-gradient(155deg, #F8FAFC 0%, #F8FAFC 66%, #EAF0F5 66%); }
+      .hero-inner { padding: 78px 0 90px; }
+      .hero h1 { font-size: clamp(37px, 10vw, 54px); }
+      .hero-copy { font-size: 14px; }
+      .hero-bottom { flex-wrap: wrap; gap: 13px; }
+      .hero-bottom .button { flex-basis: 100%; margin-top: 8px; }
+      section { padding: 78px 0; }
+      .section-head { margin-bottom: 32px; }
+      .about-grid { grid-template-columns: 1fr; gap: 25px; }
+      .skill-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 36px; }
+      .skill-card { min-height: auto; padding: 19px 21px; }
+      .skill-card h3 { margin-top: 7px; }
+      .work-grid { grid-template-columns: 1fr; gap: 16px; }
+      .work-image { height: 220px; }
+      .work-content { padding: 22px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .profile-placeholder { width: 96px; height: 96px; }
+      .hero-inner { padding-left: 8px; }
+      .contact-inner { align-items: flex-start; flex-direction: column; }
+      .contact-button { width: 100%; }
+      .footer-inner { flex-direction: column; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="CRAVEL Consulting 홈">CRAVEL <span>CREATIVE TRAVEL</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="주요 메뉴">
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#work">WORK</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#gallery">GALLERY</a>
+        <a class="nav-contact" href="#contact">CONTACT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-inner">
+        <div class="eyebrow">A PERSONAL TRAVEL PORTFOLIO</div>
+        <h1>당신의 여행을<br>컨설팅 해드립니다.<br><em>Creative Travel.</em></h1>
+        <p class="hero-copy">꼼꼼한 정보 검색과 기록으로 여행의 새로운 가능성을 찾습니다.</p>
+        <div class="hero-bottom">
+          <div class="profile-placeholder" aria-label="프로필 사진 자리표시자">
+            <!-- 내 사진을 같은 폴더에 image01.jpg로 저장하면 자동 표시됩니다. -->
+            <img src="image01.jpg" alt="크리스 프로필 사진" onerror="this.remove(); this.parentElement.innerHTML='PROFILE<br>PHOTO';">
+          </div>
+          <div class="hero-person">크리스 <small>여행사 직원 · CRAVEL Consulting</small></div>
+          <a class="button" href="#work">활동 보러 가기 <span class="arrow">↘</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">01 — ABOUT</div>
+          <h2 class="section-title">배우고, 기록하고, 연결합니다.</h2>
+          <p class="section-desc">여행과 정보 탐색을 통해 꾸준히 새로운 것을 배웁니다.</p>
+        </div>
+        <div class="about-grid">
+          <div>
+            <div class="about-label">HELLO, I'M CHRIS</div>
+            <p class="about-statement">“저는 배움을<br>좋아하는 사람입니다.”</p>
+          </div>
+          <p class="about-text">
+            현재 <strong>교육여행 전문 여행사</strong>에서 일하고 있습니다.<br>
+            여행업에서 쌓은 경험을 바탕으로 더 넓은 가능성을 만들어 가고 싶습니다.<br><br>
+            새로운 것을 배우고, 인터넷으로 필요한 정보를 찾고, 메모하고 정리하는 일을 좋아합니다.
+            최근에는 AI와 노션 등 디지털 도구를 배우며 일과 일상을 더 효율적으로 만드는 방법을 탐색하고 있습니다.
+          </p>
+        </div>
+
+        <div class="skill-grid" id="skills">
+          <article class="skill-card">
+            <div class="skill-no">01 / FIND</div>
+            <h3>정보 검색</h3>
+            <p>필요한 정보를 꼼꼼하게 찾고 비교합니다.</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-no">02 / ORGANIZE</div>
+            <h3>메모와 정리</h3>
+            <p>찾은 정보를 기록하고 이해하기 쉽게 정리합니다.</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-no">03 / LEARN</div>
+            <h3>새로운 배움</h3>
+            <p>AI와 노션 등 새로운 도구와 활용법을 익힙니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">02 — WORK & JOURNEY</div>
+          <h2 class="section-title">여행에서 얻은 경험</h2>
+          <p class="section-desc">직접 방문하고 느낀 순간을 기록합니다.</p>
+        </div>
+        <div class="work-grid">
+          <article class="work-card">
+            <div class="work-image">
+              <!-- 사진을 image02.jpg로 저장하면 이 자리에 표시됩니다. -->
+              <img src="image02.jpg" alt="대만 타이중·난터우·일월담 여행 사진" onerror="this.remove(); this.parentElement.innerHTML='<div class=&quot;image-placeholder&quot;><b>TAIWAN</b><span>사진을 image02.jpg로 교체하세요</span></div>';">
+            </div>
+            <div class="work-content">
+              <div class="work-meta"><span>TRAVEL · TAIWAN</span><span>2026. 11.</span></div>
+              <h3>대만 중부 여행</h3>
+              <p>타이중과 난터우, 일월담을 방문했습니다. 10년 만에 다시 떠난 해외여행에서 비행기를 타고 새로운 곳을 만나는 즐거움을 느꼈습니다.</p>
+              <div class="work-note"><strong>기억에 남은 것</strong> — 오랜만의 해외여행, 다시 시작된 여행의 설렘</div>
+            </div>
+          </article>
+          <article class="work-card">
+            <div class="work-image">
+              <!-- 사진을 image03.jpg로 저장하면 이 자리에 표시됩니다. -->
+              <img src="image03.jpg" alt="세종시·조치원 여행 사진" onerror="this.remove(); this.parentElement.innerHTML='<div class=&quot;image-placeholder&quot;><b>SEJONG</b><span>사진을 image03.jpg로 교체하세요</span></div>';">
+            </div>
+            <div class="work-content">
+              <div class="work-meta"><span>TRAVEL · KOREA</span><span>2026</span></div>
+              <h3>세종시와 조치원 여행</h3>
+              <p>세종시와 조치원을 둘러보며 익숙한 일상에서 벗어나 새로운 장소를 경험했습니다. 여행은 그 자체로 배움이 될 수 있다는 점을 느꼈습니다.</p>
+              <div class="work-note"><strong>기억에 남은 것</strong> — 낯선 장소를 알아가는 과정, 여행을 통한 배움</div>
+            </div>
+          </article>
+        </div>
+        <div style="text-align:center; margin-top:34px;">
+          <a class="button button-light" href="mailto:jinmyung21@naver.com?subject=CRAVEL%20Consulting%20문의">여행 관련 문의하기 <span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">03 — GALLERY & INTERESTS</div>
+          <h2 class="section-title">관심을 넓히는 일상</h2>
+          <p class="section-desc">여행뿐 아니라 배우고 탐색하는 과정도 소중하게 생각합니다.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-item" data-file="gallery01.jpg">
+            <img src="gallery01.jpg" alt="대만 여행 사진 1" loading="lazy" onerror="this.parentElement.classList.add('empty'); this.remove();">
+            <figcaption>대만 여행</figcaption>
+          </figure>
+          <figure class="gallery-item" data-file="gallery02.jpg">
+            <img src="gallery02.jpg" alt="대만 여행 사진 2" loading="lazy" onerror="this.parentElement.classList.add('empty'); this.remove();">
+            <figcaption>대만 여행</figcaption>
+          </figure>
+          <figure class="gallery-item" data-file="gallery03.jpg">
+            <img src="gallery03.jpg" alt="세종시 여행 사진 1" loading="lazy" onerror="this.parentElement.classList.add('empty'); this.remove();">
+            <figcaption>세종시 여행</figcaption>
+          </figure>
+          <figure class="gallery-item" data-file="gallery04.jpg">
+            <img src="gallery04.jpg" alt="세종시 여행 사진 2" loading="lazy" onerror="this.parentElement.classList.add('empty'); this.remove();">
+            <figcaption>세종시 여행</figcaption>
+          </figure>
+          <figure class="gallery-item" data-file="gallery05.jpg">
+            <img src="gallery05.jpg" alt="기타 여행 사진 1" loading="lazy" onerror="this.parentElement.classList.add('empty'); this.remove();">
+            <figcaption>기타 여행</figcaption>
+          </figure>
+          <figure class="gallery-item" data-file="gallery06.jpg">
+            <img src="gallery06.jpg" alt="기타 여행 사진 2" loading="lazy" onerror="this.parentElement.classList.add('empty'); this.remove();">
+            <figcaption>기타 여행</figcaption>
+          </figure>
+        </div>
+        <div class="hobby-row" aria-label="관심사">
+          <div class="hobby"><i class="hobby-mark"></i>여행</div>
+          <div class="hobby"><i class="hobby-mark"></i>정보 검색</div>
+          <div class="hobby"><i class="hobby-mark"></i>메모와 정리</div>
+          <div class="hobby"><i class="hobby-mark"></i>AI 배우기</div>
+          <div class="hobby"><i class="hobby-mark"></i>노션</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap contact-inner">
+        <div>
+          <div class="section-kicker">04 — CONTACT</div>
+          <h2 class="section-title">여행에 관한 이야기를 나눠요.</h2>
+          <p class="section-desc">궁금한 점이나 함께 나누고 싶은 이야기가 있다면 이메일을 보내주세요.</p>
+          <a class="contact-mail" href="mailto:jinmyung21@naver.com">jinmyung21@naver.com</a>
+        </div>
+        <a class="button contact-button" href="mailto:jinmyung21@naver.com?subject=CRAVEL%20Consulting%20문의">이메일 보내기 <span class="arrow">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 CRAVEL Consulting · Chris</span>
+      <span>Creative Travel · 꼼꼼하게 찾고, 경험하고, 기록합니다.</span>
+    </div>
+  </footer>
+
+  <script>
+    // 모바일 메뉴 열기/닫기
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+
+    // 메뉴 선택 후 모바일 메뉴 닫기
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      });
+    });
+  </script>
+</body>
+</html>
